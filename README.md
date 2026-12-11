@@ -45,11 +45,15 @@ The CLI keeps the sign-in per folder, so run `agent` from the folder you signed 
 
 ### Claude (claude.ai and Claude Desktop)
 
-1. Open **Customize**, then **Connectors**.
-2. Click **+ Add**, then **Add custom connector**. Name it Firemark and paste the server address.
-3. Click **Connect**, sign in to Firemark and choose **Allow**.
+Firemark is listed in [Claude's connector directory](https://claude.ai/directory/connectors/firemark-ai).
+
+1. Open [Firemark in Claude's connector directory](https://claude.ai/directory/connectors/firemark-ai) and click **Connect**.
+2. Sign in to Firemark and choose **Allow**.
+3. In a chat, turn Firemark on under **+**, then **Connectors**.
 
 On Team and Enterprise plans, an owner adds the connector first under Organization settings.
+
+Without the directory, add it as a custom connector: open **Customize**, then **Connectors**, click **+ Add**, then **Add custom connector**, name it Firemark and paste the server address.
 
 ### Claude Code
 
