@@ -6,7 +6,7 @@
 
 Firemark asks a fixed set of buyer questions to ChatGPT, Perplexity, Gemini, Google AI Overviews and Google AI Mode on a schedule, and shows which brands each answer names and which sites it cites.
 
-This repository connects Firemark to Cursor, Claude, Claude Code, ChatGPT, Gemini CLI, Codex, VS Code, Windsurf, Cline, Zed and other MCP clients. It is a Cursor plugin, a Claude Code plugin marketplace and a Gemini CLI extension in one. The plugin also carries ten skills: one on using Firemark's tools well, and nine workflows that turn the results into page changes (see [Skills](#skills)). Your assistant can then read your results, find where competitors are named and you are not, and draft prompt and competitor changes for you to confirm.
+This repository connects Firemark to Cursor, Claude, Claude Code, ChatGPT, Gemini CLI, Codex, VS Code, Windsurf, Cline, Zed and other MCP clients. It is a Cursor plugin, a Claude Code plugin marketplace and a Gemini CLI extension in one. The plugin also carries fourteen skills: one on using Firemark's tools well, and thirteen workflows that turn the results into page changes (see [Skills](#skills)). Your assistant can then read your results, find where competitors are named and you are not, and draft prompt and competitor changes for you to confirm.
 
 ```
 https://app.tryfiremark.com/mcp
@@ -45,11 +45,15 @@ The CLI keeps the sign-in per folder, so run `agent` from the folder you signed 
 
 ### Claude (claude.ai and Claude Desktop)
 
-1. Open **Customize**, then **Connectors**.
-2. Click **+ Add**, then **Add custom connector**. Name it Firemark and paste the server address.
-3. Click **Connect**, sign in to Firemark and choose **Allow**.
+Firemark is listed in [Claude's connector directory](https://claude.ai/directory/connectors/firemark-ai).
+
+1. Open [Firemark in Claude's connector directory](https://claude.ai/directory/connectors/firemark-ai) and click **Connect**.
+2. Sign in to Firemark and choose **Allow**.
+3. In a chat, turn Firemark on under **+**, then **Connectors**.
 
 On Team and Enterprise plans, an owner adds the connector first under Organization settings.
+
+Without the directory, add it as a custom connector: open **Customize**, then **Connectors**, click **+ Add**, then **Add custom connector**, name it Firemark and paste the server address.
 
 ### Claude Code
 
@@ -161,7 +165,7 @@ Add `https://app.tryfiremark.com/mcp` as a remote (Streamable HTTP) MCP server w
 
 ## Skills
 
-The plugin carries ten skills. Claude Code and Cursor load them automatically, and each one turns on when your question matches it. In Claude Code you can also run them as slash commands, such as `/firemark:firemark-weekly-check`.
+The plugin carries fourteen skills. Claude Code and Cursor load them automatically, and each one turns on when your question matches it. In Claude Code you can also run them as slash commands, such as `/firemark:firemark-weekly-check`.
 
 | Skill | What it does |
 |---|---|
@@ -175,8 +179,12 @@ The plugin carries ten skills. Claude Code and Cursor load them automatically, a
 | `firemark-mentions-to-links` | Answers that name you without linking to you, and pages ChatGPT found but passed over |
 | `firemark-content-gaps` | ChatGPT searches where none of your pages come back, grouped into page ideas, and what gets cited when you lose |
 | `firemark-comparison-pages` | You against one competitor, question by question, and an outline of the comparison page |
+| `firemark-answer-gaps` | Where competitors are named and you are not, on how many engines and runs, and the sites cited in those answers |
+| `firemark-cited-sources` | The sites and pages AI answers cite, which of your own pages are cited, and whether ChatGPT's searches found them |
+| `firemark-draft-prompt-basket` | Sets up a new brand: asks you the interview questions and saves the draft prompt basket for a member to confirm |
+| `firemark-owned-channels-review` | How often AI answers cite your own profiles, listings and posts, the channels Firemark suggests, and adding or removing them after a preview |
 
-**What the skills do beyond calling Firemark:** some offer to read web pages: your own pages, your sitemap, and the pages AI answers cite (including competitors' public pages). They ask you first, and read a page with the assistant's own web tool only if you agree; otherwise they ask you to paste it. `firemark-write-the-fix` and `firemark-fix-ai-facts` draft copy for you to review. No skill publishes anything, edits your site, or sends data anywhere except Firemark's server. Changes to a brand go through Firemark's own confirmation, as below.
+**What the skills do beyond calling Firemark:** some offer to read web pages: your own pages, your sitemap, and the pages AI answers cite (including competitors' public pages). They ask you first, and read a page with the assistant's own web tool only if you agree; otherwise they ask you to paste it. `firemark-write-the-fix` and `firemark-fix-ai-facts` draft copy for you to review. `firemark-owned-channels-review` can add or remove your channels, only when you ask, and only after it shows you a preview. No skill publishes anything, edits your site, or sends data anywhere except Firemark's server. Changes to a brand go through Firemark's own confirmation, as below.
 
 ## Permissions
 
@@ -200,7 +208,7 @@ No permission lets it start any other run, remove a brand, change a plan, see bi
 | `get_overview` | The headline of a brand's latest run, or a period's: answers naming the brand out of answers collected |
 | `get_engines` | Each engine's answers naming the brand, out of its base |
 | `get_competitors` | Each tracked competitor against the brand, by engine, with rank and sentiment, and how often each is mentioned first |
-| `get_sources` | The sites and pages the answers cite, split by whether they name the brand or a competitor |
+| `get_sources` | The sites and pages the answers cite, split by whether they name the brand or a competitor, and with `channels`, the answers citing the brand's own profiles, listings and posts |
 | `list_prompts` | The brand's prompts with one verdict per engine (named and linked, named, linked, absent), and the brand's place in each answer (`order`) |
 | `get_prompt` | One prompt in detail: each engine's verdict, position, sentiment, competitors and cited URLs |
 | `get_answer` | One engine's answer to one prompt, word for word |
@@ -231,7 +239,7 @@ No permission lets it start any other run, remove a brand, change a plan, see bi
 | `get_setup` | Reads a brand's setup as it stands now |
 | `review_draft` | Confirms or discards a new brand's draft |
 | `review_proposal` | Approves or discards a brand's open proposal |
-| `update_brand` | Edits a brand's details, schedule or emails |
+| `update_brand` | Edits a brand's details, schedule, emails, or its own channels (adding a suggestion or removing a channel shows a preview first) |
 | `update_competitors` | Adds, removes or edits tracked competitors |
 | `update_prompts` | Adds, removes or edits prompts |
 | `manage_groups` | Creates, renames or deletes prompt groups |

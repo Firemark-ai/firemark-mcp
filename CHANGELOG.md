@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0 (2026-12-14)
+
+- Follows Firemark MCP 1.7.0 (R2): `get_sources` takes `channels: true` and returns the answers citing the brand's own profiles, listings and posts (for brands that have channels switched on; other results are unchanged). `get_setup` adds details and suggestions to the brand's own channels, and `update_brand` takes `owned_add`, `owned_remove` and `owned_dismiss`, with a preview and `confirm_token` for adding a suggestion or removing a channel. No tool was added or removed, and no scope or data practice changed.
+- Four new skills: `firemark-answer-gaps`, `firemark-cited-sources`, `firemark-draft-prompt-basket` and `firemark-owned-channels-review`. Fourteen skills in all.
+- README: Claude connects from Claude's connector directory (was PR #1).
+
 ## 1.5.2 (2026-11-13)
 
 - Follows Firemark MCP 1.6.2 and 1.6.3: every output field of every tool now carries a description (1.6.2), and the shared `context` object is advertised once per tool as one described object instead of fourteen field stubs (1.6.3), which keeps `tools/list` under its size limit. No tool, argument, scope, instruction or data practice changed, so the skills, `GEMINI.md` and `rules/firemark.mdc` are unchanged.
