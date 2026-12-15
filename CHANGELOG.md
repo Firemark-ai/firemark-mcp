@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1 (unreleased)
+
+- Covers `update_markets` and the `market` argument (Firemark MCP 1.7.0): the README tool table lists `update_markets`, and the `firemark` skill, `GEMINI.md` and `rules/firemark.mdc` say which tool reads another market and which one changes a brand's markets. The `firemark` skill and `GEMINI.md` also point to `get_sources` with `channels: true` and to `update_brand`'s `owned_add`, `owned_remove` and `owned_dismiss`. No skill was added or removed.
+
 ## 1.6.0 (2026-12-14)
 
 - Follows Firemark MCP 1.7.0 (R2): `get_sources` takes `channels: true` and returns the answers citing the brand's own profiles, listings and posts (for brands that have channels switched on; other results are unchanged). `get_setup` adds details and suggestions to the brand's own channels, and `update_brand` takes `owned_add`, `owned_remove` and `owned_dismiss`, with a preview and `confirm_token` for adding a suggestion or removing a channel. No tool was added or removed, and no scope or data practice changed.
