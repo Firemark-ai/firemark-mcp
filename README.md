@@ -200,6 +200,8 @@ No permission lets it start any other run, remove a brand, change a plan, see bi
 
 ## Tools
 
+Most read tools take `market` (a market id such as `GB-en`, or `all`) for a brand tracked in more than one country; left out, they read the brand's primary market.
+
 **Read your results**
 
 | Tool | What it returns |
@@ -241,6 +243,7 @@ No permission lets it start any other run, remove a brand, change a plan, see bi
 | `review_proposal` | Approves or discards a brand's open proposal |
 | `update_brand` | Edits a brand's details, schedule, emails, or its own channels (adding a suggestion or removing a channel shows a preview first) |
 | `update_competitors` | Adds, removes or edits tracked competitors |
+| `update_markets` | Adds or removes a brand's markets, changes its primary market, moves a one-market brand to another country, or limits prompts or a competitor to some markets (adding, changing the primary and moving show a preview first) |
 | `update_prompts` | Adds, removes or edits prompts |
 | `manage_groups` | Creates, renames or deletes prompt groups |
 | `set_site_type` | Sets the type of a cited site |
