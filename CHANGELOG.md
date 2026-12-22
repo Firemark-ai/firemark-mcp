@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `server.json` follows Firemark MCP 1.7.1: `update_brand` can set a brand to run every 3 days (`every_3_days`), on every plan. No tool, scope, instruction or data practice changed, so the plugin stays at 1.6.1.
+
 ## 1.6.1 (unreleased)
 
 - Covers `update_markets` and the `market` argument (Firemark MCP 1.7.0): the README tool table lists `update_markets`, and the `firemark` skill, `GEMINI.md` and `rules/firemark.mdc` say which tool reads another market and which one changes a brand's markets. The `firemark` skill and `GEMINI.md` also point to `get_sources` with `channels: true` and to `update_brand`'s `owned_add`, `owned_remove` and `owned_dismiss`. No skill was added or removed.
